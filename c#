@@ -1,0 +1,107 @@
+
+namespace opdr16
+{
+    internal class Program
+    {
+        static void Main(string[] args)
+        {
+            
+          
+            Console.WriteLine("geeft getal 1 getallen");
+            double getal1 = double.Parse(Console.ReadLine());
+            Console.WriteLine("geeft getal 2 getallen");
+            double getal2 = double.Parse(Console.ReadLine());
+            double antwoord = 0;
+            Console.WriteLine("kies een keuze van 1 tot 3.");
+            int keuze;
+
+            while (!int.TryParse(Console.ReadLine(), out keuze))
+            {
+                Console.WriteLine("Voer een geldig getal in:");
+            }
+
+
+            switch (keuze)
+            {
+                case 1:
+                    Console.WriteLine("wil je gaan optellen (1) of eraftrekken(2)?");
+                    
+                    
+                   int keuze2 = int.Parse(Console.ReadLine());
+                    switch (keuze2) {
+
+                        case 1:
+                            Console.WriteLine("je hebt optellen gekozen.");
+                        antwoord = getal1 + getal2;
+                            break;
+
+                        case 2:
+                            Console.WriteLine("je hebt eraftrekken gekozen.");
+                            antwoord = getal1 - getal2;
+                            break;
+                        default:
+                            Console.WriteLine("ik zei 1 of 2 kiezen.");
+                            break;
+            
+            }
+
+                    break;
+
+                 case 2:
+                    Console.WriteLine("wil je gaan optellen (1) of vermenigvuldigen (2)?");
+                    int keuze3 = int.Parse(Console.ReadLine());
+                    switch (keuze3)
+                    { case 1:
+                            Console.WriteLine("je hebt voor optellen gekozen.");
+                            antwoord = getal1 + getal2;
+                            break;
+
+                        case 2:
+                            Console.WriteLine("je hebt voor vermeenvuldigen gekozen.");
+                            antwoord = getal1 * getal2;
+                            break;
+                    }
+                   
+                    break;
+
+                case 3:
+                    Console.WriteLine("wil je gaan optellen (1) of delen (2)?");
+                    int keuze4 = int.Parse(Console.ReadLine());
+                    switch (keuze4)
+                    {
+                        case 1:
+                            Console.WriteLine("je hebt voor optellen gekozen");
+                            antwoord = getal1 + getal2;
+                            break;
+
+                        case 2:
+                            Console.WriteLine("je hebt voor delen gekozen.");
+                            antwoord = getal1 / getal2;
+                            break;
+                    }
+                    break;
+
+                default:
+                    Console.WriteLine($"ik zei 1 tot en met 3 en  {keuze} ligt daar niet tussen.");
+                    break;
+                    
+
+
+            }
+
+            Thread.Sleep(1500);
+            sayhellogetal(antwoord);
+            Console.ReadLine();
+        }
+
+
+
+
+
+
+        static void sayhellogetal(double antwoord)
+        {
+            Console.WriteLine($"het antwoord is {antwoord}.");
+        }
+    }
+}
